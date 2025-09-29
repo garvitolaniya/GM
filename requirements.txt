@@ -1,0 +1,7 @@
+PyQt6
+transformers
+torch
+numpy
+scipy
+google-cloud-speech
+moviepy
