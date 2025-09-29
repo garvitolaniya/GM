@@ -8,15 +8,11 @@ from pathlib import Path
 class VideoProcessor:
     def __init__(self):
         self.data_dir = Path("DATA")
-        self.video_dir = self.data_dir / "video"
-        self.audio_dir = self.data_dir / "audio"
         self._ensure_directories()
 
     def _ensure_directories(self):
         """Ensure all required directories exist."""
         self.data_dir.mkdir(exist_ok=True)
-        self.video_dir.mkdir(exist_ok=True)
-        self.audio_dir.mkdir(exist_ok=True)
 
     def _generate_timestamp_filename(self, original_filename, ext):
         """Generate a filename with timestamp."""
@@ -35,8 +31,8 @@ class VideoProcessor:
             audio_filename = self._generate_timestamp_filename(input_file_path, ".wav")
             
             # Save paths
-            video_save_path = str(self.video_dir / video_filename)
-            audio_save_path = str(self.audio_dir / audio_filename)
+            video_save_path = str(self.data_dir / video_filename)
+            audio_save_path = str(self.data_dir / audio_filename)
             
             # Load and extract audio using pydub
             audio = AudioSegment.from_file(input_file_path, format="mp4")
